@@ -52,6 +52,7 @@ interface AuthRoleContextType {
   releaseEscrowPayout: (gigId: string) => void;
   withdrawWalletUpi: (upiId: string) => Promise<boolean>;
   loginWithPhone: (phone: string, name: string) => void;
+  loginAsDemo: (targetRole: UserRole) => void;
   logout: () => void;
   openAuthModal: boolean;
   setOpenAuthModal: (open: boolean) => void;
@@ -59,13 +60,19 @@ interface AuthRoleContextType {
 
 const AuthRoleContext = createContext<AuthRoleContextType | undefined>(undefined);
 
+const DEMO_IDENTITIES: Record<UserRole, { name: string; phone: string }> = {
+  hirer: { name: "Aarav Sharma", phone: "+91 98110 12345" },
+  labourer: { name: "Rameshwar Prasad", phone: "+91 98765 43210" },
+};
+
 export const AuthRoleProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
   const [role, setRoleState] = useState<UserRole>("hirer");
   const [isLoggedIn, setIsLoggedIn] = useState(true);
-  const [userPhone, setUserPhone] = useState("+91 98765 43210");
-  const [userName, setUserName] = useState("Rameshwar Prasad");
+  const [isCustomAuth, setIsCustomAuth] = useState(false);
+  const [userPhone, setUserPhone] = useState(DEMO_IDENTITIES.hirer.phone);
+  const [userName, setUserName] = useState(DEMO_IDENTITIES.hirer.name);
   const [walletBalance, setWalletBalance] = useState(2550); // in INR
   const [isAvailableToday, setIsAvailableToday] = useState(true);
   const [openAuthModal, setOpenAuthModal] = useState(false);
@@ -93,8 +100,8 @@ export const AuthRoleProvider: React.FC<{ children: React.ReactNode }> = ({
     {
       id: "gig-demo-101",
       jobTitle: "Master Mason for Marble & Tile Fixing",
-      employerName: "Ritesh Kumar (Employer)",
-      employerPhone: "+91 99887 76655",
+      employerName: "Aarav Sharma (Employer)",
+      employerPhone: "+91 98110 12345",
       workerName: "Rameshwar Prasad (Master Mason)",
       workerPhone: "+91 98765 43210",
       dailyRate: 850,
@@ -137,10 +144,15 @@ export const AuthRoleProvider: React.FC<{ children: React.ReactNode }> = ({
 
   const setRole = (newRole: UserRole) => {
     setRoleState(newRole);
+    if (!isCustomAuth && isLoggedIn) {
+      setUserName(DEMO_IDENTITIES[newRole].name);
+      setUserPhone(DEMO_IDENTITIES[newRole].phone);
+    }
   };
 
   const toggleRole = () => {
-    setRoleState((prev) => (prev === "hirer" ? "labourer" : "hirer"));
+    const nextRole: UserRole = role === "hirer" ? "labourer" : "hirer";
+    setRole(nextRole);
   };
 
   const toggleAvailability = async () => {
@@ -287,14 +299,25 @@ export const AuthRoleProvider: React.FC<{ children: React.ReactNode }> = ({
   };
 
   const loginWithPhone = (phone: string, name: string) => {
+    setIsCustomAuth(true);
     setUserPhone(phone);
     setUserName(name || (role === "hirer" ? "Employer" : "Artisan"));
     setIsLoggedIn(true);
     setOpenAuthModal(false);
   };
 
+  const loginAsDemo = (targetRole: UserRole) => {
+    setIsCustomAuth(false);
+    setRoleState(targetRole);
+    setUserName(DEMO_IDENTITIES[targetRole].name);
+    setUserPhone(DEMO_IDENTITIES[targetRole].phone);
+    setIsLoggedIn(true);
+    setOpenAuthModal(false);
+  };
+
   const logout = async () => {
     setIsLoggedIn(false);
+    setIsCustomAuth(false);
     try {
       await fetch("/api/auth/logout", { method: "POST" });
     } catch {}
@@ -321,6 +344,7 @@ export const AuthRoleProvider: React.FC<{ children: React.ReactNode }> = ({
         releaseEscrowPayout,
         withdrawWalletUpi,
         loginWithPhone,
+        loginAsDemo,
         logout,
         openAuthModal,
         setOpenAuthModal,

@@ -27,12 +27,16 @@ export default function EscrowBookingModal({
   onClose,
 }: EscrowBookingModalProps) {
   const { t } = useLanguage();
-  const { createBooking } = useAuthRole();
+  const { createBooking, role, userName, userPhone } = useAuthRole();
 
   const [step, setStep] = useState<"details" | "confirmed">("details");
   const [days, setDays] = useState(1);
-  const [employerName, setEmployerName] = useState("Ritesh Kumar");
-  const [employerPhone, setEmployerPhone] = useState("+91 98765 43210");
+  const [employerName, setEmployerName] = useState(
+    role === "hirer" && userName ? userName : "Aarav Sharma"
+  );
+  const [employerPhone, setEmployerPhone] = useState(
+    role === "hirer" && userPhone ? userPhone : "+91 98110 12345"
+  );
   const [siteAddress, setSiteAddress] = useState("House 42, HSR Layout, Sector 2, Bengaluru");
   const [otpCode, setOtpCode] = useState("");
   const [razorpayOpen, setRazorpayOpen] = useState(false);
@@ -142,10 +146,12 @@ export default function EscrowBookingModal({
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold text-slate-300 block mb-1">
+                  <label htmlFor="escrow-employer-name" className="text-xs font-semibold text-slate-300 block mb-1">
                     Employer Name:
                   </label>
                   <input
+                    id="escrow-employer-name"
+                    name="employerName"
                     type="text"
                     required
                     value={employerName}
@@ -156,10 +162,12 @@ export default function EscrowBookingModal({
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold text-slate-300 block mb-1">
+                  <label htmlFor="escrow-employer-phone" className="text-xs font-semibold text-slate-300 block mb-1">
                     Mobile Phone:
                   </label>
                   <input
+                    id="escrow-employer-phone"
+                    name="employerPhone"
                     type="tel"
                     required
                     value={employerPhone}
@@ -170,10 +178,12 @@ export default function EscrowBookingModal({
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold text-slate-300 block mb-1">
+                  <label htmlFor="escrow-site-address" className="text-xs font-semibold text-slate-300 block mb-1">
                     Work Site Address:
                   </label>
                   <textarea
+                    id="escrow-site-address"
+                    name="siteAddress"
                     required
                     rows={2}
                     value={siteAddress}

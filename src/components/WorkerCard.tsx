@@ -83,10 +83,10 @@ export default function WorkerCard({
               </div>
             </div>
 
-            <p className="text-xs font-medium text-slate-400 flex items-center gap-1.5 mt-0.5">
-              <span>{shramik.title}</span>
-              <span>•</span>
-              <span>{shramik.experienceYears} yrs experience</span>
+            <p className="text-xs font-medium text-slate-400 flex items-center gap-1.5 mt-0.5 min-w-0">
+              <span className="truncate">{shramik.title}</span>
+              <span className="shrink-0">•</span>
+              <span className="whitespace-nowrap shrink-0">{shramik.experienceYears} yrs experience</span>
             </p>
           </div>
 

@@ -16,6 +16,7 @@ import { useAuthRole } from "@/context/AuthRoleContext";
 export default function LabourerDashboard() {
   const {
     userName,
+    userPhone,
     walletBalance,
     isAvailableToday,
     toggleAvailability,
@@ -26,6 +27,18 @@ export default function LabourerDashboard() {
     verifyCheckInOtp,
     withdrawWalletUpi,
   } = useAuthRole();
+
+  const [showAllDemoBookings, setShowAllDemoBookings] = useState(false);
+
+  const normalizedUserPhone = userPhone.replace(/\s+/g, "");
+  const myAssignedGigs = activeGigs.filter((gig) => {
+    const gigPhone = gig.workerPhone.replace(/\s+/g, "");
+    const matchesPhone = normalizedUserPhone && gigPhone === normalizedUserPhone;
+    const matchesName =
+      userName && gig.workerName.toLowerCase().includes(userName.toLowerCase());
+    return matchesPhone || matchesName;
+  });
+  const displayedGigs = showAllDemoBookings ? activeGigs : myAssignedGigs;
 
   const [otpInputs, setOtpInputs] = useState<{ [gigId: string]: string }>({});
   const [upiWithdrawModal, setUpiWithdrawModal] = useState(false);
@@ -192,21 +205,36 @@ export default function LabourerDashboard() {
 
         {/* Right 2 cols: Active Gigs & Site Check-in */}
         <div className="lg:col-span-2 p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
-          <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
             <div className="flex items-center gap-2">
               <Clock className="w-4 h-4 text-amber-400" />
-              <h3 className="text-xs font-semibold text-slate-200">Active Bookings</h3>
+              <h3 className="text-xs font-semibold text-slate-200">
+                {showAllDemoBookings ? "Demo Admin / All Artisan Bookings" : "Active Bookings"}
+              </h3>
             </div>
-            <span className="text-xs text-slate-400">{activeGigs.length} assigned</span>
+            <div className="flex items-center gap-2">
+              {activeGigs.length > myAssignedGigs.length && (
+                <button
+                  type="button"
+                  onClick={() => setShowAllDemoBookings((prev) => !prev)}
+                  className="text-[11px] px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition"
+                >
+                  {showAllDemoBookings
+                    ? `Filter to ${userName}`
+                    : `View all (${activeGigs.length})`}
+                </button>
+              )}
+              <span className="text-xs text-slate-400">{displayedGigs.length} assigned</span>
+            </div>
           </div>
 
           <div className="space-y-3">
-            {activeGigs.length === 0 ? (
+            {displayedGigs.length === 0 ? (
               <div className="py-8 text-center text-xs text-slate-400">
                 No active gigs at this moment. Keep Standby ON to receive dispatches.
               </div>
             ) : (
-              activeGigs.map((gig) => (
+              displayedGigs.map((gig) => (
                 <div
                   key={gig.id}
                   className="p-4 rounded-xl bg-slate-850 border border-slate-800 space-y-3"
@@ -246,6 +274,9 @@ export default function LabourerDashboard() {
                       {gig.status === "funds_held" && (
                         <div className="flex items-center gap-2">
                           <input
+                            id={`checkin-otp-${gig.id}`}
+                            name={`checkinOtp-${gig.id}`}
+                            aria-label="4-digit site check-in OTP"
                             type="text"
                             maxLength={4}
                             value={otpInputs[gig.id] || ""}
@@ -298,8 +329,10 @@ export default function LabourerDashboard() {
             </p>
 
             <div className="space-y-1">
-              <label className="text-xs text-slate-300 font-medium">Your UPI ID (VPA):</label>
+              <label htmlFor="labourer-upi-vpa" className="text-xs text-slate-300 font-medium">Your UPI ID (VPA):</label>
               <input
+                id="labourer-upi-vpa"
+                name="upiVpa"
                 type="text"
                 value={upiVpa}
                 onChange={(e) => setUpiVpa(e.target.value)}

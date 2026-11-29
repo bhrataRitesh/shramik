@@ -6,7 +6,7 @@ import confetti from "canvas-confetti";
 import { useAuthRole, UserRole } from "@/context/AuthRoleContext";
 
 export default function PhoneAuthModal() {
-  const { openAuthModal, setOpenAuthModal, loginWithPhone, role, setRole } = useAuthRole();
+  const { openAuthModal, setOpenAuthModal, loginWithPhone, loginAsDemo, role, setRole } = useAuthRole();
 
   const [step, setStep] = useState<"phone" | "otp">("phone");
   const [phoneNumber, setPhoneNumber] = useState("");
@@ -154,20 +154,22 @@ export default function PhoneAuthModal() {
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-slate-300 block mb-1">
+              <label htmlFor="auth-full-name" className="text-xs font-semibold text-slate-300 block mb-1">
                 Your Full Name (Optional):
               </label>
               <input
+                id="auth-full-name"
+                name="fullName"
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="e.g. Ritesh Kumar"
+                placeholder="e.g. Aarav Sharma"
                 className="w-full p-2.5 bg-slate-800 text-white text-xs rounded-xl border border-slate-700 focus:outline-none focus:border-amber-400"
               />
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-slate-300 block mb-1">
+              <label htmlFor="auth-phone" className="text-xs font-semibold text-slate-300 block mb-1">
                 10-digit Mobile Number:
               </label>
               <div className="relative">
@@ -175,12 +177,14 @@ export default function PhoneAuthModal() {
                   +91
                 </span>
                 <input
+                  id="auth-phone"
+                  name="phone"
                   type="tel"
                   required
                   maxLength={10}
                   value={phoneNumber}
                   onChange={(e) => setPhoneNumber(e.target.value.replace(/[^0-9]/g, ""))}
-                  placeholder="98765 43210"
+                  placeholder="98110 12345"
                   className="w-full pl-12 pr-3 py-2.5 bg-slate-800 text-white text-xs font-mono tracking-wider rounded-xl border border-slate-700 focus:outline-none focus:border-amber-400"
                 />
               </div>
@@ -193,6 +197,28 @@ export default function PhoneAuthModal() {
             >
               {loading ? "Sending SMS OTP..." : "Send Verification Code"}
             </button>
+
+            <div className="pt-3 border-t border-slate-800 space-y-2">
+              <p className="text-[11px] font-medium text-slate-400 text-center">
+                One-Click Demo Login (No OTP Required)
+              </p>
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => loginAsDemo("hirer")}
+                  className="py-2 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-medium transition"
+                >
+                  Demo Employer
+                </button>
+                <button
+                  type="button"
+                  onClick={() => loginAsDemo("labourer")}
+                  className="py-2 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 text-xs font-medium transition"
+                >
+                  Demo Artisan
+                </button>
+              </div>
+            </div>
           </form>
         ) : (
           <form onSubmit={handleVerifyOtp} className="space-y-4 text-left">
@@ -210,10 +236,12 @@ export default function PhoneAuthModal() {
             )}
 
             <div>
-              <label className="text-xs font-semibold text-slate-300 block mb-1">
+              <label htmlFor="auth-otp" className="text-xs font-semibold text-slate-300 block mb-1">
                 Enter 6-digit Code:
               </label>
               <input
+                id="auth-otp"
+                name="otpCode"
                 type="text"
                 required
                 maxLength={6}

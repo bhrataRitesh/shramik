@@ -27,7 +27,7 @@ export default function HomePage() {
 
   const [shramiks, setShramiks] = useState<ShramikData[]>(MOCK_SHRAMIKS);
   const [searchQuery, setSearchQuery] = useState("");
-  const [radiusKm, setRadiusKm] = useState(5);
+  const [radiusKm, setRadiusKm] = useState(10);
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [availableOnly, setAvailableOnly] = useState(false);
 
@@ -107,7 +107,7 @@ export default function HomePage() {
       phone: "+91 98000 00000",
       image: [
         {
-          url: "https://images.unsplash.com/photo-1541888946425-d0fbb186c5f7?auto=format&fit=crop&w=600&q=80",
+          url: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=600&q=80",
           filename: "new_worker",
         },
       ],
@@ -213,7 +213,7 @@ export default function HomePage() {
             )}
 
             {/* How Shramik Works - Peaceful, Clean Steps */}
-            <section className="py-16 border-t border-slate-850 bg-slate-900/30">
+            <section id="how-it-works" className="py-16 border-t border-slate-850 bg-slate-900/30">
               <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-10">
                 <div className="text-center space-y-2 max-w-xl mx-auto">
                   <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">

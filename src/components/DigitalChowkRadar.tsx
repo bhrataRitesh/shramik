@@ -192,58 +192,77 @@ export default function DigitalChowkRadar({
               const isSelected = activeRadarWorker?._id === worker._id;
 
               return (
-                <div
+                <button
                   key={worker._id}
+                  type="button"
+                  aria-label={`Select ${worker.name || worker.title} (${worker.title}, ₹${worker.price}/day)`}
                   style={{
                     transform: `translate(${x}px, ${y}px)`,
                   }}
                   onClick={() => setActiveRadarWorker(worker)}
-                  className={`absolute z-20 cursor-pointer group transition-transform ${
-                    isSelected ? "scale-115 z-30" : "hover:scale-110"
+                  className={`absolute cursor-pointer group transition-colors focus:outline-none ${
+                    isSelected ? "z-30" : "z-20"
                   }`}
                 >
                   <div
-                    className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shadow-md transition ${
+                    className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shadow-md transition-colors ${
                       isSelected
                         ? "bg-amber-500 text-slate-950 ring-4 ring-amber-500/30"
-                        : "bg-slate-900 text-amber-400 border border-slate-700 hover:border-amber-400"
+                        : "bg-slate-900 text-amber-400 border border-slate-700 hover:border-amber-400 hover:bg-slate-800"
                     }`}
                   >
                     {(worker.name || worker.title || "W")[0].toUpperCase()}
                   </div>
 
                   {/* Tooltip */}
-                  <div className="absolute -top-6 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded bg-slate-950/90 text-white text-[10px] font-medium border border-slate-800 whitespace-nowrap shadow-md opacity-80 group-hover:opacity-100 transition">
-                    ₹{worker.price}
+                  <div
+                    className={`absolute -top-7 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded bg-slate-950/95 text-white text-[10px] font-medium border whitespace-nowrap shadow-md transition-opacity ${
+                      isSelected
+                        ? "border-amber-500/60 opacity-100"
+                        : "border-slate-800 opacity-85 group-hover:opacity-100"
+                    }`}
+                  >
+                    {(worker.name || worker.title).split(" ")[0]} • ₹{worker.price}
                   </div>
-                </div>
+                </button>
               );
             })}
           </div>
 
           {/* Active Worker Preview Card */}
-          {activeRadarWorker && (
+          {activeRadarWorker ? (
             <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-left">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center font-bold text-base">
+                <div className="w-10 h-10 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center font-bold text-base shrink-0">
                   {(activeRadarWorker.name || activeRadarWorker.title || "S")[0].toUpperCase()}
                 </div>
                 <div>
                   <h4 className="text-sm font-semibold text-white">{activeRadarWorker.name || activeRadarWorker.title}</h4>
                   <p className="text-xs text-slate-400">
-                    {activeRadarWorker.title} • {activeRadarWorker.locality}
+                    {activeRadarWorker.title} • {activeRadarWorker.locality} ({activeRadarWorker.experienceYears} yrs experience)
                   </p>
                 </div>
               </div>
-              <div className="flex items-center gap-3 w-full sm:w-auto">
-                <span className="text-sm font-bold text-white">₹{activeRadarWorker.price} / day</span>
+              <div className="flex items-center gap-3 w-full sm:w-auto justify-end">
+                <span className="text-sm font-bold text-white whitespace-nowrap">₹{activeRadarWorker.price} / day</span>
+                <a
+                  href={`tel:${activeRadarWorker.phone}`}
+                  className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-medium transition"
+                >
+                  Call
+                </a>
                 <button
+                  type="button"
                   onClick={() => onBookEscrow(activeRadarWorker)}
-                  className="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs"
+                  className="px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs transition"
                 >
                   Book Escrow
                 </button>
               </div>
+            </div>
+          ) : (
+            <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800/80 text-center text-xs text-slate-400">
+              Click any artisan pin on the radar map to inspect their profile and book via escrow.
             </div>
           )}
         </div>

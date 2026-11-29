@@ -69,7 +69,10 @@ export default function HeroSection({
             <div className="relative flex-1 w-full">
               <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
               <input
+                id="hero-search"
+                name="searchQuery"
                 type="text"
+                aria-label="Search by trade or skill"
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
                 placeholder="Search by trade or skill (e.g. Mason, Electrician)..."
@@ -82,6 +85,9 @@ export default function HeroSection({
               <div className="relative w-full sm:w-auto">
                 <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-amber-400" />
                 <select
+                  id="hero-radius"
+                  name="radiusKm"
+                  aria-label="Search radius in kilometers"
                   value={radiusKm}
                   onChange={(e) => onRadiusChange(Number(e.target.value))}
                   className="w-full sm:w-auto pl-8 pr-6 py-2 bg-slate-800/90 text-slate-200 text-xs font-medium rounded-xl border border-slate-700/60 focus:outline-none focus:border-amber-400 transition cursor-pointer appearance-none"
@@ -112,7 +118,8 @@ export default function HeroSection({
                 key={trade.id}
                 onClick={() => {
                   if (onSelectQuickTrade) onSelectQuickTrade(trade.id);
-                  onSearchChange(trade.label);
+                  onSearchChange("");
+                  document.getElementById("chowk")?.scrollIntoView({ behavior: "smooth" });
                 }}
                 className="px-3 py-1 rounded-full bg-slate-900/80 hover:bg-slate-800 text-xs font-medium text-slate-300 border border-slate-800/80 hover:text-white transition"
               >

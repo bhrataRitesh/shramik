@@ -13,6 +13,7 @@ import {
   HardHat,
   Smartphone,
   Mic,
+  Code2,
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useAuthRole } from "@/context/AuthRoleContext";
@@ -88,6 +89,17 @@ export default function Navbar({
 
           {/* Right Action Controls */}
           <div className="hidden sm:flex items-center gap-3">
+            <a
+              href="https://github.com/bhrataRitesh/shramik"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="View Source Code on GitHub"
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-900 transition"
+            >
+              <Code2 className="w-3.5 h-3.5 text-slate-400" />
+              <span className="hidden lg:inline">GitHub</span>
+            </a>
+
             <button
               onClick={onOpenVoiceModal}
               title="Voice Profile Assistant"
@@ -207,6 +219,17 @@ export default function Navbar({
                 <ShieldCheck className="w-4 h-4 text-emerald-400" />
                 <span>Verify e-Shram Card</span>
               </button>
+
+              <a
+                href="https://github.com/bhrataRitesh/shramik"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center gap-2 px-3 py-2 rounded-lg text-xs text-slate-300 hover:bg-slate-900 text-left"
+              >
+                <Code2 className="w-4 h-4 text-slate-400" />
+                <span>GitHub Source Code</span>
+              </a>
 
               {role === "hirer" && (
                 <button

@@ -105,10 +105,12 @@ export default function PostJobModal({
         {!isSuccess ? (
           <form onSubmit={handleSubmit} className="space-y-4 text-left">
             <div>
-              <label className="text-xs font-semibold text-slate-300 block mb-1">
+              <label htmlFor="post-job-title" className="text-xs font-semibold text-slate-300 block mb-1">
                 Requirement Title:
               </label>
               <input
+                id="post-job-title"
+                name="title"
                 type="text"
                 required
                 value={title}
@@ -120,10 +122,12 @@ export default function PostJobModal({
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="text-xs font-semibold text-slate-300 block mb-1">
+                <label htmlFor="post-job-trade" className="text-xs font-semibold text-slate-300 block mb-1">
                   Trade:
                 </label>
                 <select
+                  id="post-job-trade"
+                  name="tradeCategory"
                   value={tradeCategory}
                   onChange={(e) => setTradeCategory(e.target.value)}
                   className="w-full p-2.5 bg-slate-800 text-slate-200 text-xs rounded-xl border border-slate-700 focus:outline-none focus:border-amber-400 cursor-pointer"
@@ -137,10 +141,12 @@ export default function PostJobModal({
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-slate-300 block mb-1">
+                <label htmlFor="post-job-workers" className="text-xs font-semibold text-slate-300 block mb-1">
                   Workers Needed:
                 </label>
                 <input
+                  id="post-job-workers"
+                  name="workersNeeded"
                   type="number"
                   min={1}
                   max={20}
@@ -153,10 +159,12 @@ export default function PostJobModal({
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="text-xs font-semibold text-slate-300 block mb-1">
+                <label htmlFor="post-job-wage" className="text-xs font-semibold text-slate-300 block mb-1">
                   Offered Wage (₹/day):
                 </label>
                 <input
+                  id="post-job-wage"
+                  name="wageOffered"
                   type="number"
                   step={50}
                   value={wageOffered}
@@ -166,10 +174,12 @@ export default function PostJobModal({
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-slate-300 block mb-1">
+                <label htmlFor="post-job-phone" className="text-xs font-semibold text-slate-300 block mb-1">
                   Employer Mobile:
                 </label>
                 <input
+                  id="post-job-phone"
+                  name="employerPhone"
                   type="tel"
                   required
                   value={employerPhone}
@@ -181,10 +191,12 @@ export default function PostJobModal({
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-slate-300 block mb-1">
+              <label htmlFor="post-job-address" className="text-xs font-semibold text-slate-300 block mb-1">
                 Work Site Address &amp; Landmark:
               </label>
               <textarea
+                id="post-job-address"
+                name="siteAddress"
                 required
                 rows={2}
                 value={siteAddress}

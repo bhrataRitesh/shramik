@@ -198,6 +198,9 @@ export default function VoiceAssistantModal({
             )}
           </div>
           <textarea
+            id="voice-transcript"
+            name="transcript"
+            aria-label="Voice transcript"
             value={transcript}
             onChange={(e) => setTranscript(e.target.value)}
             placeholder="e.g. My name is Rajesh, I have 8 years experience in wall painting, I charge 750 rupees per day..."

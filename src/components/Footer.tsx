@@ -86,8 +86,23 @@ export default function Footer() {
             <p className="text-xs text-slate-400 leading-relaxed">
               Wages stay held securely until site check-in and job satisfaction. Transparent dispute protection for both parties.
             </p>
-            <div className="pt-1">
-              <a href="mailto:support@shramik.org" className="text-slate-300 hover:text-amber-400 font-medium transition text-xs">
+            <div className="pt-1 flex flex-col gap-1.5">
+              <Link
+                href="/#how-it-works"
+                className="text-slate-300 hover:text-amber-400 font-medium transition text-xs"
+              >
+                How Escrow Works &amp; Architecture
+              </Link>
+              <a
+                href="https://github.com/bhrataRitesh/shramik"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-slate-300 hover:text-amber-400 font-medium transition text-xs inline-flex items-center gap-1"
+              >
+                <span>GitHub / Source Code</span>
+                <ExternalLink className="w-2.5 h-2.5" />
+              </a>
+              <a href="mailto:support@shramik.org" className="text-slate-400 hover:text-amber-400 transition text-xs">
                 support@shramik.org
               </a>
             </div>

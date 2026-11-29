@@ -171,17 +171,26 @@ export default function RazorpayModal({
           {method === "card" && (
             <div className="space-y-2 text-xs">
               <input
+                id="razorpay-card-number"
+                name="cardNumber"
+                aria-label="Card Number"
                 type="text"
                 placeholder="Card Number"
                 className="w-full p-2.5 bg-slate-800 text-white rounded-xl border border-slate-700 focus:outline-none"
               />
               <div className="grid grid-cols-2 gap-2">
                 <input
+                  id="razorpay-card-expiry"
+                  name="cardExpiry"
+                  aria-label="Card Expiry MM/YY"
                   type="text"
                   placeholder="MM/YY"
                   className="w-full p-2.5 bg-slate-800 text-white rounded-xl border border-slate-700 focus:outline-none"
                 />
                 <input
+                  id="razorpay-card-cvv"
+                  name="cardCvv"
+                  aria-label="Card CVV"
                   type="password"
                   maxLength={3}
                   placeholder="CVV"

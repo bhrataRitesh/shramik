@@ -99,10 +99,12 @@ export default function EShramBadgeModal({
         {!verifiedSuccess ? (
           <form onSubmit={handleVerify} className="space-y-4 text-left">
             <div>
-              <label className="text-xs font-semibold text-slate-300 block mb-1">
+              <label htmlFor="eshram-uan" className="text-xs font-semibold text-slate-300 block mb-1">
                 Enter your 12-digit e-Shram UAN:
               </label>
               <input
+                id="eshram-uan"
+                name="uanNumber"
                 type="text"
                 required
                 maxLength={14}

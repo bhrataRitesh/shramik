@@ -127,7 +127,7 @@ export const MOCK_SHRAMIKS: ShramikData[] = [
     phone: "+91 97112 33445",
     image: [
       {
-        url: "https://images.unsplash.com/photo-1541888946425-d0fbb186c5f7?auto=format&fit=crop&w=600&q=80",
+        url: "https://images.unsplash.com/photo-1679797850019-3d0d8659a695?auto=format&fit=crop&w=600&q=80",
         filename: "carpenter_harish",
       },
     ],
@@ -181,7 +181,7 @@ export const MOCK_SHRAMIKS: ShramikData[] = [
     city: "Bengaluru",
     locality: "Jayanagar, 4th T Block",
     address: "Opposite Cosmopolitan Club, Jayanagar",
-    distanceKm: 5.1,
+    distanceKm: 3.8,
     isAvailableToday: true,
     eShramVerified: true,
     aadhaarVerified: true,
@@ -218,7 +218,7 @@ export const MOCK_SHRAMIKS: ShramikData[] = [
     city: "Bengaluru",
     locality: "Bellandur Outer Ring Road",
     address: "Near Ecospace Tech Park, Bellandur",
-    distanceKm: 6.4,
+    distanceKm: 4.2,
     isAvailableToday: true,
     eShramVerified: true,
     aadhaarVerified: true,
@@ -275,7 +275,7 @@ export const MOCK_SHRAMIKS: ShramikData[] = [
     phone: "+91 93456 78120",
     image: [
       {
-        url: "https://images.unsplash.com/photo-1584467735871-8e85353a8413?auto=format&fit=crop&w=600&q=80",
+        url: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=600&q=80",
         filename: "helper_mukesh",
       },
     ],
@@ -312,7 +312,7 @@ export const MOCK_SHRAMIKS: ShramikData[] = [
     phone: "+91 94123 98765",
     image: [
       {
-        url: "https://images.unsplash.com/photo-1504917599217-d4dc5ebe6122?auto=format&fit=crop&w=600&q=80",
+        url: "https://images.unsplash.com/photo-1563229708-55d0a600b01d?auto=format&fit=crop&w=600&q=80",
         filename: "welder_gopal",
       },
     ],
