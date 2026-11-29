@@ -190,7 +190,10 @@ export default function VoiceAssistantModal({
             <span className="font-medium">Transcript:</span>
             {transcript && (
               <button
-                onClick={() => setTranscript("")}
+                onClick={() => {
+                  setTranscript("");
+                  setParsedResult(null);
+                }}
                 className="text-slate-400 hover:text-slate-200 flex items-center gap-1 text-[11px]"
               >
                 <RefreshCw className="w-3 h-3" /> Clear
@@ -202,7 +205,10 @@ export default function VoiceAssistantModal({
             name="transcript"
             aria-label="Voice transcript"
             value={transcript}
-            onChange={(e) => setTranscript(e.target.value)}
+            onChange={(e) => {
+              setTranscript(e.target.value);
+              if (parsedResult) setParsedResult(null);
+            }}
             placeholder="e.g. My name is Rajesh, I have 8 years experience in wall painting, I charge 750 rupees per day..."
             className="w-full h-20 p-3 bg-slate-800 text-slate-100 text-xs rounded-xl border border-slate-700/80 focus:outline-none focus:border-amber-400 transition resize-none"
           />
@@ -276,11 +282,17 @@ export default function VoiceAssistantModal({
             </div>
 
             <div className="p-3 rounded-lg bg-slate-900 border border-slate-800 space-y-1.5 text-xs">
-              <div className="flex items-center justify-between">
+              <div className="flex items-start justify-between gap-3">
                 <span className="font-semibold text-white">{parsedResult.suggestedTitle}</span>
-                <span className="text-amber-400 font-bold">₹{parsedResult.dailyWageRate} / day</span>
+                <span className="text-amber-400 font-bold whitespace-nowrap shrink-0">₹{parsedResult.dailyWageRate} / day</span>
               </div>
               <div className="text-slate-400 text-[11px]">
+                {parsedResult.name && (
+                  <>
+                    <span className="text-slate-200 font-medium">{parsedResult.name}</span>
+                    <span> • </span>
+                  </>
+                )}
                 <span>{parsedResult.categoryLabel}</span> • <span>{parsedResult.experienceYears} Years</span>
               </div>
             </div>

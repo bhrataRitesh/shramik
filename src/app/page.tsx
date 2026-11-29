@@ -101,7 +101,7 @@ export default function HomePage() {
     const newWorker: ShramikData = {
       _id: "shramik-" + Date.now(),
       title: parsed.suggestedTitle,
-      name: "Voice Verified Artisan",
+      name: parsed.name || "Voice Verified Artisan",
       tradeCategory: parsed.tradeCategory,
       skills: parsed.skills || ["General Labor"],
       phone: "+91 98000 00000",

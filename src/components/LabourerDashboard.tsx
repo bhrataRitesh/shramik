@@ -15,6 +15,7 @@ import { useAuthRole } from "@/context/AuthRoleContext";
 
 export default function LabourerDashboard() {
   const {
+    isLoggedIn,
     userName,
     userPhone,
     walletBalance,
@@ -38,7 +39,7 @@ export default function LabourerDashboard() {
       userName && gig.workerName.toLowerCase().includes(userName.toLowerCase());
     return matchesPhone || matchesName;
   });
-  const displayedGigs = showAllDemoBookings ? activeGigs : myAssignedGigs;
+  const displayedGigs = !isLoggedIn || showAllDemoBookings ? activeGigs : myAssignedGigs;
 
   const [otpInputs, setOtpInputs] = useState<{ [gigId: string]: string }>({});
   const [upiWithdrawModal, setUpiWithdrawModal] = useState(false);
@@ -80,7 +81,7 @@ export default function LabourerDashboard() {
             <span>Artisan Control Center</span>
           </div>
           <h2 className="text-xl sm:text-2xl font-bold text-white">
-            Welcome, {userName}
+            Welcome, {userName || "Artisan"}
           </h2>
           <p className="text-xs text-slate-400 max-w-lg">
             {isAvailableToday

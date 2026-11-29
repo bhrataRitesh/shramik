@@ -27,19 +27,18 @@ export default function EscrowBookingModal({
   onClose,
 }: EscrowBookingModalProps) {
   const { t } = useLanguage();
-  const { createBooking, role, userName, userPhone } = useAuthRole();
+  const { createBooking, isLoggedIn, role, userName, userPhone } = useAuthRole();
 
   const [step, setStep] = useState<"details" | "confirmed">("details");
   const [days, setDays] = useState(1);
-  const [employerName, setEmployerName] = useState(
-    role === "hirer" && userName ? userName : "Aarav Sharma"
-  );
-  const [employerPhone, setEmployerPhone] = useState(
-    role === "hirer" && userPhone ? userPhone : "+91 98110 12345"
-  );
+  const [customEmployerName, setCustomEmployerName] = useState<string | null>(null);
+  const [customEmployerPhone, setCustomEmployerPhone] = useState<string | null>(null);
   const [siteAddress, setSiteAddress] = useState("House 42, HSR Layout, Sector 2, Bengaluru");
   const [otpCode, setOtpCode] = useState("");
   const [razorpayOpen, setRazorpayOpen] = useState(false);
+
+  const employerName = customEmployerName ?? (isLoggedIn && role === "hirer" ? userName : "");
+  const employerPhone = customEmployerPhone ?? (isLoggedIn && role === "hirer" ? userPhone : "");
 
   if (!isOpen || !shramik) return null;
 
@@ -78,6 +77,8 @@ export default function EscrowBookingModal({
 
   const handleReset = () => {
     setStep("details");
+    setCustomEmployerName(null);
+    setCustomEmployerPhone(null);
     onClose();
   };
 
@@ -155,8 +156,8 @@ export default function EscrowBookingModal({
                     type="text"
                     required
                     value={employerName}
-                    onChange={(e) => setEmployerName(e.target.value)}
-                    placeholder="Enter employer name..."
+                    onChange={(e) => setCustomEmployerName(e.target.value)}
+                    placeholder="e.g. Aarav Sharma"
                     className="w-full p-2.5 bg-slate-800 text-white text-xs rounded-xl border border-slate-700 focus:outline-none focus:border-amber-400"
                   />
                 </div>
@@ -171,8 +172,8 @@ export default function EscrowBookingModal({
                     type="tel"
                     required
                     value={employerPhone}
-                    onChange={(e) => setEmployerPhone(e.target.value)}
-                    placeholder="10-digit mobile number..."
+                    onChange={(e) => setCustomEmployerPhone(e.target.value)}
+                    placeholder="e.g. +91 98110 12345"
                     className="w-full p-2.5 bg-slate-800 text-white text-xs rounded-xl border border-slate-700 focus:outline-none focus:border-amber-400"
                   />
                 </div>

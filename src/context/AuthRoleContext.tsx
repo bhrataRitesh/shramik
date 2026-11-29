@@ -69,10 +69,10 @@ export const AuthRoleProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
   const [role, setRoleState] = useState<UserRole>("hirer");
-  const [isLoggedIn, setIsLoggedIn] = useState(true);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [isCustomAuth, setIsCustomAuth] = useState(false);
-  const [userPhone, setUserPhone] = useState(DEMO_IDENTITIES.hirer.phone);
-  const [userName, setUserName] = useState(DEMO_IDENTITIES.hirer.name);
+  const [userPhone, setUserPhone] = useState("");
+  const [userName, setUserName] = useState("");
   const [walletBalance, setWalletBalance] = useState(2550); // in INR
   const [isAvailableToday, setIsAvailableToday] = useState(true);
   const [openAuthModal, setOpenAuthModal] = useState(false);
@@ -318,6 +318,8 @@ export const AuthRoleProvider: React.FC<{ children: React.ReactNode }> = ({
   const logout = async () => {
     setIsLoggedIn(false);
     setIsCustomAuth(false);
+    setUserName("");
+    setUserPhone("");
     try {
       await fetch("/api/auth/logout", { method: "POST" });
     } catch {}
